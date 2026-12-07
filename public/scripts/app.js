@@ -560,7 +560,7 @@ data-shape attribute gets its own 3D object; the camera travels down to it as th
         narrow = w < 900;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75));
         renderer.setSize(w, h, false);
-        objs.forEach(function (g) { g.position.x = g.userData.wide ? (narrow ? 0.4 : 1.5) : narrow ? 2.1 : (g.userData.right ? 2.4 : -2.4); });
+        objs.forEach(function (g) { g.position.x = g.userData.wide ? (narrow ? 1.3 : 1.5) : narrow ? 2.1 : (g.userData.right ? 2.4 : -2.4); });
     }
     window.addEventListener('resize', layout); layout();
 

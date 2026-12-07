@@ -111,7 +111,7 @@ main { position: relative; z-index: 2; }
   color: var(--ice); display: flex; gap: 12px; align-items: center;
 }
 .eyebrow::after { content: ""; height: 1px; width: 48px; background: var(--line); }
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.04; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.04; overflow-wrap: break-word; }
 h1 { font-size: var(--step-5); font-weight: 800; letter-spacing: -.02em; }
 h1 em, h2 em {
   font-style: normal; color: var(--ice);
@@ -279,4 +279,37 @@ pre.stack { font: .75rem/1.5 var(--f-mono); color: var(--muted); overflow-x: aut
   .cards, .projects, .channels { grid-template-columns: minmax(0, 1fr); }
   .facts b { font-size: 1.2rem; }
   .panel-section { padding-top: 100px; padding-bottom: 70px; }
+
+  /* Headings scale with the screen so long words ("Programmer", "Collaboration") never clip */
+  h1 { font-size: min(2.6rem, 8.2vw); line-height: 1.08; }
+  h2 { font-size: min(2rem, 7vw); line-height: 1.1; }
+  .error-code { font-size: min(5rem, 22vw); }
+
+  /* Text is full width on phones, so darken the 3D behind it: heavier on the left where lines start */
+  .veil {
+    background:
+      linear-gradient(90deg, rgba(10, 13, 26, .82) 0%, rgba(10, 13, 26, .66) 62%, rgba(10, 13, 26, .38) 100%),
+      radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(10, 13, 26, .75) 100%);
+  }
+  .col h1, .col h2, .col h3, .col p, .eyebrow, .hint {
+    text-shadow: 0 1px 2px rgba(10, 13, 26, .95), 0 0 14px rgba(10, 13, 26, .9);
+  }
+  /* Gradient-clipped words can't carry a shadow, so they get a solid, brighter colour on phones */
+  h1 em, h2 em {
+    background: none; -webkit-text-fill-color: currentColor; color: #b5e3ff;
+  }
+  p { color: #b3bad8; }
+
+  /* Section dots crowd the text at this width; the top progress bar still shows position */
+  .index { display: none; }
+  .col, .col.wide { padding-right: 0; }
+
+  /* Email gets its own line so it never breaks mid-address */
+  .copy-row code { flex-basis: 100%; font-size: .95rem; overflow-wrap: normal; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .site-nav a { padding: 12px 10px; }
+  .btn { padding: 13px 16px; }
 }
